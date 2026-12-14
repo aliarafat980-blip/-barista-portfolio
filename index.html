@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>علي عرفات | باريستا محترف</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --primary: #4A2C2A;
+      --accent: #C68B59;
+      --text-dark: #2C1E1E;
+      --text-light: #6E5D5B;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    /* القسم العلوي */
+    header {
+      background: linear-gradient(rgba(44, 30, 30, 0.8), rgba(44, 30, 30, 0.85)), url('https://unsplash.com') center/cover;
+      color: #FFF;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #F3E5D8;
+    }
+    header p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: #E0D3C8;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #FFF;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: #A87042;
+    }
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    h2.section-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    h2.section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 8px auto 0;
+    }
+    /* بطاقات المهارات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    .card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--accent);
+    }
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+    .card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    /* الخبرات العملية */
+    .experience-item {
+      background: var(--card-bg);
+      padding: 20px 25px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      border-right: 4px solid var(--primary);
+    }
+    .experience-item h3 {
+      color: var(--primary);
+    }
+    .experience-item span {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    /* التذييل والتواصل */
+    footer {
+      background-color: var(--primary);
+      color: #F3E5D8;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 40px;
+    }
+    .contact-links {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .contact-links a {
+      color: #FFF;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.3s;
+    }
+    .contact-links a:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>علي عرفات</h1>
+    <p>باريستا محترف ومتخصص في القهوة المختصة، فن الرسم على الحليب (Latte Art)، وتحضير الإسبريسو بدقة عالية.</p>
+    <a href="#contact" class="btn">تواصل معي للعمل</a>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">مهاراتي وتخصصاتي</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>☕ تحضير الإسبريسو</h3>
+        <p>معايرة الطاحونة، وضبط الاستخلاص (الوزن، الوقت، الحرارة) للوصول إلى أفضل مذاق متوازن في الكوب.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 فن الرسم على الحليب</h3>
+        <p>تبخير الحليب بقوام كريمي ناعم ورسم أشكال احترافية (التوليب، الروزيتا، البجعة).</p>
+      </div>
+      <div class="card">
+        <h3>💧 القهوة المقطرة</h3>
+        <p>إتقان أدوات الترشيح اليدوي مثل V60 و Chemex و Kalita مع فهم دقيق لدرجات الطحن والحرارة.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">الخبرات العملية</h2>
+    <div class="experience-item">
+      <h3>باريستا أول (رئيس باريستا) - مقهى [اسم المقهى]</h3>
+      <span>2024 - الآن</span>
+      <p>الإشراف على جودة المشروبات اليومية، تدريب فريق الباريستا، وإدارة مخزون القهوة المختصة.</p>
+    </div>
+    <div class="experience-item">
+      <h3>باريستا - مقهى [اسم المقهى السابق]</h3>
+      <span>2022 - 2024</span>
+      <p>تحضير مشروبات الإسبريسو والقهوة المقطرة بسرعة ودقة في أوقات الذروة لتقديم تجربة مميزة للعملاء.</p>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <h2>هل تبحث عن باريستا لفريقك؟</h2>
+    <p>يسعدني تواصلك من أجل فرص العمل أو التعاون</p>
+    <div class="contact-links">
+      <a href="https://wa.me" target="_blank">واتساب</a>
+      <a href="mailto:example@email.com">البريد الإلكتروني</a>
+      <a href="https://instagram.com" target="_blank">إنستغرام (أعمالي)</a>
+    </div>
+    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 20px;">© 2026 جميع الحقوق محفوظة</p>
+  </footer>
+
+</body>
+</html>
