@@ -1,251 +1,291 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ali Arafat | Executive Barista & Luxury 5★ Bartender</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg-main: #0E0B09;
-      --bg-surface: #17120F;
-      --bg-elevated: #211A15;
-      --gold-primary: #D4AF37;
-      --gold-light: #E8C96B;
-      --gold-soft: #B89342;
-      --text-main: #F5F0EB;
-      --text-muted: #A89C91;
-      --border-subtle: rgba(212, 175, 55, 0.16);
-      --border-strong: rgba(212, 175, 55, 0.45);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 1000;
-      background: rgba(14, 11, 9, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .nav-brand {
-      font-family: 'Playfair Display', serif; font-size: 1.25rem;
-      font-weight: 700; color: var(--gold-primary); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 22px; align-items: center; }
-    .nav-links a {
-      color: var(--text-muted); text-decoration: none;
-      font-size: 0.88rem; font-weight: 500; transition: color 0.25s ease;
-    }
-    .nav-links a:hover { color: var(--gold-primary); }
-    .nav-cta {
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-strong);
-      color: var(--gold-primary) !important;
-      padding: 7px 16px; border-radius: 20px;
-    }
-    @media (max-width: 680px) { .nav-links a:not(.nav-cta) { display: none; } }
-
-    header {
-      background: radial-gradient(circle at 50% 25%, rgba(56, 38, 28, 0.65) 0%, rgba(14, 11, 9, 0.98) 75%);
-      text-align: center; padding: 145px 20px 95px;
-      border-bottom: 1px solid var(--border-subtle);
-    }     
-    .profile-pic {
-      display: block;
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 15%;
-      border: 3px solid var(--gold-primary);
-      padding: 4px;
-      background-color: var(--bg-surface);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.22);
-    }
-
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--border-subtle); color: var(--gold-light);
-      padding: 7px 18px; border-radius: 30px; font-size: 0.8rem;
-      font-weight: 500; margin-bottom: 24px; letter-spacing: 0.7px; text-transform: uppercase;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; background-color: #4ADE80;
-      border-radius: 50%; box-shadow: 0 0 8px #4ADE80;
-    }
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 700; margin-bottom: 16px; color: var(--text-main);
-    }
-    header p.subtitle {
-      font-size: 1.1rem; max-width: 740px; margin: 0 auto 38px;
-      color: var(--text-muted); font-weight: 300;
-    }
-    .header-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn-gold {
-      display: inline-block;
-      background: linear-gradient(135deg, #D4AF37 0%, #AA8220 100%);
-      color: #0E0B09; padding: 14px 32px; border-radius: 30px;
-      text-decoration: none; font-weight: 700; font-size: 0.92rem;
-      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.25);
-    }
-    .btn-outline {
-      display: inline-block; background-color: rgba(255, 255, 255, 0.03);
-      color: var(--text-main); padding: 13px 26px; border-radius: 30px;
-      text-decoration: none; font-weight: 500; font-size: 0.92rem;
-      border: 1px solid var(--border-subtle);
-    }
-    .metrics-bar { max-width: 1080px; margin: -42px auto 0; padding: 0 20px; position: relative; z-index: 10; }
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .metric-item {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 22px 20px; text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-    .metric-value { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 4px; }
-    .metric-label { font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 70px 20px; }
-    .summary-box {
-      background: var(--bg-surface); padding: 36px 40px; border-radius: 16px;
-      border: 1px solid var(--border-subtle); border-left: 4px solid var(--gold-primary);
-      margin-bottom: 80px;
-    }
-    .summary-box p { color: var(--text-muted); font-size: 1.03rem; }
-    .summary-box strong { color: var(--gold-primary); }
-    h2.section-title {
-      text-align: center; color: var(--text-main); font-family: 'Playfair Display', serif;
-      font-size: 2.2rem; margin-bottom: 46px;
-    }
-    h2.section-title::after {
-      content: ''; display: block; width: 55px; height: 2px;
-      background: var(--gold-primary); margin: 14px auto 0;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-bottom: 85px; }
-    .card {
-      background: var(--bg-surface); padding: 30px; border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-    }
-    .card h3 { color: var(--gold-primary); margin-bottom: 12px; font-size: 1.12rem; }
-    .card p { color: var(--text-muted); font-size: 0.92rem; }
-    .experience-item {
-      background: var(--bg-surface); padding: 30px 34px; border-radius: 16px;
-      margin-bottom: 24px; border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--gold-soft);
-    }
-    .exp-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
-    .experience-item h3 { color: var(--text-main); font-size: 1.2rem; }
-    .experience-item .date { font-size: 0.85rem; color: var(--gold-primary); font-weight: 600; }
-    .experience-item .company { font-weight: 500; color: var(--gold-soft); font-size: 0.95rem; margin-bottom: 14px; }
-    .experience-item ul { padding-left: 18px; color: var(--text-muted); font-size: 0.94rem; }
-    .experience-item ul li { margin-bottom: 8px; }
-    footer {
-      text-align: center; padding: 50px 20px; border-top: 1px solid var(--border-subtle);
-      color: var(--text-muted); font-size: 0.9rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Arafat | Executive Barista & Luxury 5★ Bartender</title>
+<meta name="description" content="Ali Arafat — Executive Barista and Luxury 5★ Bartender. Specialty coffee, latte art and bespoke mixology for premier hospitality venues.">
+<meta name="theme-color" content="#0E0B09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0B09;--sf:#17120F;--gold:#D4AF37;--gl:#E8C96B;--gs:#B89342;--tx:#F5F0EB;--mu:#A89C91;--ln:rgba(212,175,55,.16);--ls:rgba(212,175,55,.45);--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gl);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:rgba(14,11,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.brand{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--gold);text-decoration:none}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--mu);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .25s}.links a:hover{color:var(--gold)}
+.links a.cta,.drawer a.cta{color:var(--gold);background:rgba(212,175,55,.12);border:1px solid var(--ls);padding:7px 18px;border-radius:30px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--ls);border-radius:50%;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--gold);transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:25px}
+.burger[aria-expanded=true] span:nth-child(1){top:20px;transform:rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){top:20px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(320px,84vw);z-index:999;background:rgba(23,18,15,.97);backdrop-filter:blur(18px);border-left:1px solid var(--ls);padding:92px 30px 30px;display:flex;flex-direction:column;gap:6px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.drawer a{text-decoration:none;font-family:var(--serif);font-size:1.3rem;padding:12px 0;border-bottom:1px solid var(--ln)}
+.drawer a.cta{margin-top:18px;text-align:center;font-family:var(--sans);font-size:.95rem}
+.scrim{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .35s}.scrim.open{opacity:1;pointer-events:auto}
+@media(max-width:900px){.links{display:none}.burger{display:block}}
+.hero{position:relative;text-align:center;padding:150px 20px 110px;border-bottom:1px solid var(--ln);overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(56,38,28,.7),rgba(14,11,9,.98) 72%)}
+.hero::before{content:"";position:absolute;width:760px;height:760px;left:50%;top:-260px;transform:translateX(-50%);background:radial-gradient(circle,rgba(212,175,55,.16),transparent 65%);pointer-events:none}
+.hero>*{position:relative}
+.avatar{width:176px;height:176px;margin:0 auto 28px;border-radius:50%;object-fit:cover;object-position:center 15%;border:3px solid var(--gold);padding:4px;background:var(--sf);box-shadow:0 14px 40px rgba(0,0,0,.7),0 0 30px rgba(212,175,55,.25)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 18px;margin-bottom:26px;border:1px solid var(--ln);border-radius:30px;background:rgba(212,175,55,.08);color:var(--gl);font-size:.78rem;font-weight:500;letter-spacing:.7px;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80;animation:pulse 2.2s infinite}@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:600;line-height:1.1;margin-bottom:18px}
+.sub{max-width:720px;margin:0 auto 40px;color:var(--mu);font-weight:300;font-size:1.1rem}
+.btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.bg,.bl{display:inline-block;text-decoration:none;border-radius:30px;font-size:.92rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.bg{background:linear-gradient(135deg,#E8C96B,#D4AF37 45%,#AA8220);color:#0E0B09;padding:14px 30px;font-weight:700;box-shadow:0 6px 24px rgba(212,175,55,.25)}
+.bl{padding:13px 26px;font-weight:500;border:1px solid var(--ls);background:rgba(255,255,255,.03)}
+.bg:hover,.bl:hover{transform:translateY(-3px)}.bg:hover{box-shadow:0 12px 32px rgba(212,175,55,.38)}.bl:hover{border-color:var(--gold)}
+.metrics{max-width:1080px;margin:-44px auto 0;padding:0 20px;position:relative;z-index:5;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.metric{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:24px 20px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.metric b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--gold);line-height:1.2}.metric span{font-size:.8rem;color:var(--mu);text-transform:uppercase;letter-spacing:.7px}
+.wrap{max-width:1080px;margin:0 auto;padding:80px 20px 10px}
+.summary{background:var(--sf);padding:38px 42px;border-radius:16px;border:1px solid var(--ln);border-left:4px solid var(--gold);margin-bottom:84px}
+.summary p{color:var(--mu);font-size:1.04rem;max-width:820px}.summary strong{color:var(--gold);font-weight:600}
+h2.title{text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:16px}
+h2.title::after{content:"";display:block;width:56px;height:2px;margin:16px auto 0;background:var(--gold)}
+.lede{text-align:center;color:var(--mu);max-width:640px;margin:0 auto 44px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-bottom:90px}
+.card{background:var(--sf);padding:32px;border-radius:16px;border:1px solid var(--ln);transition:transform .4s,border-color .4s,box-shadow .4s}
+.card:hover{transform:translateY(-6px);border-color:var(--ls);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 30px rgba(212,175,55,.08)}
+.card h3{font-family:var(--serif);font-weight:500;color:var(--gold);font-size:1.2rem;margin-bottom:12px}.card p{color:var(--mu);font-size:.93rem}
+#gallery{padding:90px 20px 100px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:radial-gradient(ellipse at 50% 0,rgba(212,175,55,.09),transparent 60%),var(--bg)}
+.gal{max-width:1180px;margin:0 auto}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+.filters button{padding:9px 20px;border-radius:30px;border:1px solid var(--ln);color:var(--mu);font-size:.86rem;font-weight:500;transition:.3s}
+.filters button:hover{color:var(--gold);border-color:var(--ls)}
+.filters button.on{background:linear-gradient(135deg,#E8C96B,#AA8220);color:#0E0B09;border-color:transparent;font-weight:600}
+.masonry{column-count:3;column-gap:20px}@media(max-width:940px){.masonry{column-count:2}}@media(max-width:560px){.masonry{column-count:1}}
+.item{position:relative;break-inside:avoid;margin-bottom:20px;border-radius:16px;overflow:hidden;border:1px solid var(--ln);background:var(--sf);cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;animation:fi .5s both}
+.item[hidden]{display:none}@keyframes fi{from{opacity:0;transform:scale(.97)}}
+.item:hover,.item:focus-visible{transform:translateY(-8px);border-color:var(--ls);box-shadow:0 24px 50px rgba(0,0,0,.65),0 0 34px rgba(212,175,55,.14)}
+.item img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.item:hover img{transform:scale(1.05)}
+.item figcaption{position:absolute;inset:auto 0 0 0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(14,11,9,.92));display:flex;flex-direction:column;gap:2px}
+.tag{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--gl);font-weight:600}.cap{font-family:var(--serif);font-size:1.05rem;line-height:1.35}
+.play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(14,11,9,.55);backdrop-filter:blur(8px);border:1px solid var(--gold);display:grid;place-items:center;transition:.35s}
+.play::after{content:"";margin-left:4px;border-left:16px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent}.item:hover .play{transform:scale(1.12);background:rgba(212,175,55,.2)}
+.vtag{position:absolute;top:14px;right:14px;padding:4px 12px;border-radius:20px;background:rgba(14,11,9,.7);border:1px solid var(--ls);font-size:.7rem;color:var(--gl);letter-spacing:.8px}
+.exp{background:var(--sf);padding:32px 36px;border-radius:16px;margin-bottom:24px;border:1px solid var(--ln);border-left:3px solid var(--gs);transition:border-color .4s}.exp:hover{border-color:var(--ls)}
+.exp.hl{border-left-color:var(--gold);background:linear-gradient(135deg,rgba(212,175,55,.07),var(--sf) 60%)}
+.exp-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.exp h3{font-family:var(--serif);font-weight:500;font-size:1.3rem}.exp .date{font-size:.85rem;color:var(--gold);font-weight:600}
+.exp .co{color:var(--gs);font-weight:500;font-size:.95rem;margin-bottom:14px}
+.exp ul{padding-left:18px;color:var(--mu);font-size:.95rem}.exp li{margin-bottom:8px}.exp li strong{color:var(--gold)}
+.dossier{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:40px 0 10px;padding:34px 38px;border-radius:18px;border:1px solid var(--ls);background:radial-gradient(circle at 0 0,rgba(212,175,55,.13),transparent 60%),var(--sf)}
+.dossier h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;color:var(--gold);margin-bottom:8px}.dossier p{color:var(--mu);font-size:.93rem;max-width:560px}
+#contact{max-width:1080px;margin:80px auto;padding:64px 24px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(212,175,55,.1),transparent 65%),var(--sf);border:1px solid var(--ls);border-radius:20px}
+#contact .lede{margin-bottom:32px}
+footer{text-align:center;padding:46px 20px;border-top:1px solid var(--ln);color:var(--mu);font-size:.9rem}
+.overlay{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.1),transparent 60%),rgba(8,6,5,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.overlay.open{display:flex;animation:fi .35s both}
+.frame{position:relative;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;border-radius:20px;border:1px solid var(--ls);background:rgba(23,18,15,.55);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(212,175,55,.12)}
+.frame img{max-height:78vh;width:auto;border-radius:12px;object-fit:contain}.frame video{max-height:74vh;max-width:100%;border-radius:12px;background:#000}
+.meta{text-align:center}.meta .cap{font-size:1.2rem}.count{font-size:.78rem;color:var(--mu);letter-spacing:1px}
+.circ{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:var(--gold);background:rgba(14,11,9,.7);border:1px solid var(--ls);transition:.3s}.circ:hover{background:var(--gold);color:#0E0B09}
+.x{top:18px;right:18px}.prev{left:18px;top:50%;margin-top:-23px}.next{right:18px;top:50%;margin-top:-23px}
+.vbar{display:flex;gap:12px}.vbar button{padding:9px 24px;border-radius:30px;border:1px solid var(--ls);color:var(--gold);font-size:.85rem;font-weight:500;transition:.3s}.vbar button:hover{background:var(--gold);color:#0E0B09}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(max-width:560px){.summary,.dossier{padding:28px 24px}.exp{padding:26px 22px}.prev{left:6px}.next{right:6px}}
+</style>
 </head>
 <body>
+<nav aria-label="Primary">
+  <a href="#top" class="brand">Ali Arafat</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Expertise</a><a href="#gallery">Visual Craft &amp; Reviews</a><a href="#experience">Experience</a><a href="#contact" class="cta">Hire / Contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="#about">About</a><a href="#skills">Expertise</a><a href="#gallery">Visual Craft &amp; Reviews</a><a href="#experience">Experience</a><a href="#contact" class="cta">Hire / Contact</a>
+</aside>
 
-  <nav>
-    <a href="#" class="nav-brand">Ali Arafat</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Expertise</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact" class="nav-cta">Hire / Contact</a>
-    </div>
-  </nav>
-   <header>
-    <img src="profile.jpg" alt="Ali Arafat" class="profile-pic">
-    <div class="status-badge"><span class="pulse-dot"></span> Available for 5★ Hospitality Opportunities</div>
-    <h1>Ali Arafat</h1>
-    <p class="subtitle">Executive Barista &amp; Luxury 5★ Bartender — Crafting signature specialty coffee experiences and bespoke mixology for premier hospitality venues.</p>
-    <div class="header-buttons">
-      <a href="Ali-Arafat-Barista-CV.pdf" target="_blank" class="btn-gold">Download CV (EN)</a>
-      <a href="Ali_Arafat_CV_Romana.pdf" target="_blank" class="btn-outline">Descarcă CV (RO)</a>
-      <a href="#experience" class="btn-outline">View Experience</a>
-    </div>
-  </header>
+<header class="hero" id="top">
+  <img src="profile.jpg" alt="Portrait of Ali Arafat" class="avatar" onerror="this.style.display='none'">
+  <div class="badge"><span class="dot"></span> Available for 5★ Hospitality Opportunities</div>
+  <h1>Ali Arafat</h1>
+  <p class="sub">Executive Barista &amp; Luxury 5★ Bartender — crafting signature specialty coffee experiences and bespoke mixology for premier hospitality venues.</p>
+  <div class="btns">
+    <a href="Ali-Arafat-Barista-CV.pdf" target="_blank" rel="noopener" class="bg">Download CV (EN)</a>
+    <a href="Ali_Arafat_CV_Romana.pdf" target="_blank" rel="noopener" class="bl">Descarcă CV (RO)</a>
+    <a href="Ali_Arafat_Experience_Certificates.pdf" target="_blank" rel="noopener" class="bl">Experience Certificates (12-Page PDF)</a>
+  </div>
+</header>
 
-  <div class="metrics-bar">
-    <div class="metrics-grid">
-      <div class="metric-item"><div class="metric-value">5★</div><div class="metric-label">Luxury Hospitality</div></div>
-      <div class="metric-item"><div class="metric-value">100%</div><div class="metric-label">Specialty Coffee Craft</div></div>
-      <div class="metric-item"><div class="metric-value">VIP</div><div class="metric-label">Guest Service Standard</div></div>
+<div class="metrics rv">
+  <div class="metric"><b>5★</b><span>Luxury Hospitality</span></div>
+  <div class="metric"><b>#1</b><span>Bar Quality &amp; Hygiene, Q1 2025</span></div>
+  <div class="metric"><b>VIP</b><span>Guest Service Standard</span></div>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="summary rv" id="about"><p>Results-driven <strong>Executive Barista &amp; Luxury Bartender</strong> with extensive experience in high-volume 5-star hotels and upscale lounges. Specialized in precision espresso extraction, artistic latte art, bespoke mocktails and cocktails, and impeccable bar operations — recognised by guests on Google and TripAdvisor and by resort management for #1 bar quality and hygiene.</p></div>
+  <h2 class="title rv" id="skills">Core Competencies</h2>
+  <p class="lede rv">Technical precision, creative flair and the composure expected at the finest tables.</p>
+  <div class="grid3">
+    <div class="card rv"><h3>Specialty Coffee &amp; Latte Art</h3><p>Mastery of espresso calibration, pour-over brewing, single-origin profiling and intricate free-pour latte art.</p></div>
+    <div class="card rv"><h3>5★ Mixology &amp; Craft Beverages</h3><p>Signature beverage menus, house-made infusions, molecular garnishes and balanced classic and contemporary drinks.</p></div>
+    <div class="card rv"><h3>Bar Management &amp; Hygiene</h3><p>Strict HACCP standards, inventory control, waste reduction and mentoring of junior bar staff.</p></div>
+  </div>
+</div>
+
+<section id="gallery" aria-labelledby="gt">
+  <div class="gal">
+    <h2 class="title rv" id="gt">Visual Craft &amp; Reviews</h2>
+    <p class="lede rv">Signature creations, a #1 quality recognition and what guests say — all in one place.</p>
+    <div class="filters rv" role="tablist" aria-label="Gallery categories">
+      <button class="on" data-filter="all" role="tab" aria-selected="true">All Showcase</button>
+      <button data-filter="latte" role="tab" aria-selected="false">Latte Art &amp; Coffee</button>
+      <button data-filter="resort" role="tab" aria-selected="false">5★ Resort Beverages</button>
+      <button data-filter="video" role="tab" aria-selected="false">Video Reels</button>
+      <button data-filter="vip" role="tab" aria-selected="false">VIP Reviews &amp; Quality #1</button>
+    </div>
+    <div class="masonry" id="masonry">
+      <figure class="item" tabindex="0" data-cat="video" data-type="video" data-src="reel-1.mp4" data-tag="Video Reels" data-caption="Precision Free-Pour Tulip Latte Art" style="aspect-ratio:464/848">
+        <img src="reel-1-poster.jpg" alt="Video reel of a tulip latte art pour" loading="lazy" width="464" height="848"><span class="vtag">REEL</span><span class="play"></span>
+        <figcaption><span class="tag">Video Reels</span><span class="cap">Precision Free-Pour Tulip Latte Art</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-1.jpg" data-tag="Latte Art &amp; Coffee" data-caption="Signature Cortado Rosetta" style="aspect-ratio:1013/1800">
+        <img src="craft-1.jpg" alt="Cortado with a rosetta pattern" loading="lazy" width="1013" height="1800">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">Signature Cortado Rosetta</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="vip" data-type="image" data-src="award-1.jpg" data-tag="Quality #1 · Q1 2025" data-caption="#1 Bar in Quality &amp; Hygiene Audit — La Crème Café" style="aspect-ratio:1080/1543">
+        <img src="award-1.jpg" alt="Operational audit charts and Q1 2025 recognition" loading="lazy" width="1080" height="1543">
+        <figcaption><span class="tag">Quality #1 · Q1 2025</span><span class="cap">#1 Bar in Quality &amp; Hygiene Audit — La Crème Café</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-2.jpg" data-tag="Latte Art &amp; Coffee" data-caption="Executive Barista in Action" style="aspect-ratio:464/848">
+        <img src="craft-2.jpg" alt="Barista pouring latte art" loading="lazy" width="464" height="848">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">Executive Barista in Action</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="vip" data-type="image" data-src="review-1.jpg" data-tag="VIP Review · Google" data-caption="5★ Google Review — “Milan &amp; New York Standard”" style="aspect-ratio:1222/2400">
+        <img src="review-1.jpg" alt="Five-star Google review" loading="lazy" width="1222" height="2400">
+        <figcaption><span class="tag">VIP Review · Google</span><span class="cap">5★ Google Review — “Milan &amp; New York Standard”</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-3.jpg" data-tag="Latte Art &amp; Coffee" data-caption="Artisanal Cocoa Tree &amp; Crescent Silhouette" style="aspect-ratio:1422/1800">
+        <img src="craft-3.jpg" alt="Cocoa-dust tree on a cappuccino" loading="lazy" width="1422" height="1800">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">Artisanal Cocoa Tree &amp; Crescent Silhouette</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-4.jpg" data-tag="Latte Art &amp; Coffee" data-caption="5★ Signature Latte Art Trio" style="aspect-ratio:1013/1800">
+        <img src="craft-4.jpg" alt="Three latte art cups" loading="lazy" width="1013" height="1800">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">5★ Signature Latte Art Trio</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="vip" data-type="image" data-src="review-2.jpg" data-tag="VIP Review · TripAdvisor" data-caption="5★ TripAdvisor — “An Artist at His Craft”, July 2025" style="aspect-ratio:1080/2121">
+        <img src="review-2.jpg" alt="Five-star TripAdvisor review" loading="lazy" width="1080" height="2121">
+        <figcaption><span class="tag">VIP Review · TripAdvisor</span><span class="cap">5★ TripAdvisor — “An Artist at His Craft”, July 2025</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-5.jpg" data-tag="Latte Art &amp; Coffee" data-caption="Velvet Heart Pour" style="aspect-ratio:1013/1800">
+        <img src="craft-5.jpg" alt="Cortado with a heart pour" loading="lazy" width="1013" height="1800">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">Velvet Heart Pour</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="resort" data-type="image" data-src="craft-7.jpg" data-tag="5★ Resort Beverages" data-caption="Caramel Frappé &amp; Iced Signature" style="aspect-ratio:1013/1800">
+        <img src="craft-7.jpg" alt="Caramel frappé at a beach resort terrace" loading="lazy" width="1013" height="1800">
+        <figcaption><span class="tag">5★ Resort Beverages</span><span class="cap">Caramel Frappé &amp; Iced Signature</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="vip" data-type="image" data-src="review-3.jpg" data-tag="VIP Review · TripAdvisor" data-caption="5★ TripAdvisor — “True 5★ Hotel Level”, May 2025" style="aspect-ratio:1006/1557">
+        <img src="review-3.jpg" alt="Five-star TripAdvisor review" loading="lazy" width="1006" height="1557">
+        <figcaption><span class="tag">VIP Review · TripAdvisor</span><span class="cap">5★ TripAdvisor — “True 5★ Hotel Level”, May 2025</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="latte" data-type="image" data-src="craft-6.jpg" data-tag="Latte Art &amp; Coffee" data-caption="Terrace Tulip &amp; Character Latte Art" style="aspect-ratio:1012/1800">
+        <img src="craft-6.jpg" alt="Collage of tulip and bear latte art" loading="lazy" width="1012" height="1800">
+        <figcaption><span class="tag">Latte Art &amp; Coffee</span><span class="cap">Terrace Tulip &amp; Character Latte Art</span></figcaption>
+      </figure>
+      <figure class="item" tabindex="0" data-cat="resort" data-type="image" data-src="craft-8.jpg" data-tag="5★ Resort Beverages" data-caption="Chocolate Frappé, Rixos Signature" style="aspect-ratio:1013/1800">
+        <img src="craft-8.jpg" alt="Chocolate frappé with resort flags" loading="lazy" width="1013" height="1800">
+        <figcaption><span class="tag">5★ Resort Beverages</span><span class="cap">Chocolate Frappé, Rixos Signature</span></figcaption>
+      </figure>
     </div>
   </div>
+</section>
 
-  <div class="container">
-    <div class="summary-box" id="about">
-      <p>Results-driven <strong>Executive Barista &amp; Luxury Bartender</strong> with extensive experience in high-volume 5-star hotels and upscale lounges. Specialized in precision espresso extraction, artistic latte art, bespoke mocktails/cocktails, and maintaining impeccable bar operations.</p>
-    </div>
+<div class="wrap">
+  <h2 class="title rv" id="experience">Verified Career Progression</h2>
+  <p class="lede rv">Every role below is backed by an employer certificate or an official registry extract.</p>
+  <div class="exp rv"><div class="exp-h"><h3>Barman &amp; Specialty Barista</h3><span class="date">Jul 2026 – Nov 2026</span></div>
+    <div class="co">CEZALEX TRADE SRL — Onești, Romania · COR 513201</div>
+    <ul><li>Full-time bar and specialty coffee service under an indefinite-term contract.</li><li>Employment confirmed by an official REGES / ITM registry extract (personal identifiers redacted).</li></ul></div>
+  <div class="exp hl rv"><div class="exp-h"><h3>Bar Supervisor &amp; Head Barista — La Crème Café</h3><span class="date">Jan 2024 – Jun 2026</span></div>
+    <div class="co">Rixos Premium Magawish Suites &amp; Villas (5★ Resort)</div>
+    <ul><li><strong>#1 Ranked Bar in Quality &amp; Hygiene Audit (Q1 2025)</strong> across the resort’s F&amp;B bars, with La Crème Café named first for recognition. <a href="#gallery" style="color:var(--gl)">See the audit</a></li>
+    <li>Led barista and bar service in the F&amp;B department; signature latte art served to international guests daily.</li>
+    <li>Named by guests in 5★ Google and TripAdvisor reviews for latte art and service.</li></ul></div>
+  <div class="exp rv"><div class="exp-h"><h3>Barista</h3><span class="date">Jan 2023 – Nov 2023</span></div>
+    <div class="co">Jacobs Resort</div>
+    <ul><li>Experience certificate records good conduct and work performed “to perfection”.</li></ul></div>
+  <div class="exp rv"><div class="exp-h"><h3>Hospitality &amp; Beverage Service</h3><span class="date">Sep 2018 – Oct 2020</span></div>
+    <div class="co">Pickalbatros Hotels &amp; Resorts — Beach Albatros Resort &amp; Albatros Palace Hotel, Hurghada</div>
+    <ul><li>Food &amp; beverage service across two Pickalbatros properties, with certificates from each hotel.</li></ul></div>
+  <div class="dossier rv"><div><h3>Verified Credentials Dossier</h3><p>All certificates in one 12-page PDF: registry extract, Rixos, Jacobs and Pickalbatros certificates, plus six Ennismore Global compliance trainings (Oct 2025).</p></div>
+    <a href="Ali_Arafat_Experience_Certificates.pdf" target="_blank" rel="noopener" class="bg">Open Certificates (PDF)</a></div>
+</div>
 
-    <h2 class="section-title" id="skills">Core Competencies</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Specialty Coffee &amp; Latte Art</h3>
-        <p>Mastery of espresso calibration, pour-over brewing methods, single-origin profiling, and intricate free-pour latte art.</p>
-      </div>
-      <div class="card">
-        <h3>5★ Mixology &amp; Craft Beverages</h3>
-        <p>Designing signature beverage menus, house-made infusions, molecular garnishes, and balanced classic &amp; contemporary drinks.</p>
-      </div>
-      <div class="card">
-        <h3>Bar Management &amp; Hygiene</h3>
-        <p>Strict adherence to HACCP standards, inventory control, waste reduction, and mentoring junior bar staff.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title" id="experience">Professional Experience</h2>
-    <div class="experience-item">
-      <div class="exp-header">
-        <h3>Executive Barista &amp; Head Bartender</h3>
-        <span class="date">Luxury 5★ Hospitality</span>
-      </div>
-      <div class="company">Premier Hotels &amp; Fine Dining Lounges</div>
-      <ul>
-        <li>Delivered tailored beverage service for VIP guests, ensuring consistently high guest satisfaction scores.</li>
-        <li>Developed seasonal coffee and signature mocktail menus that elevated beverage revenue and brand presentation.</li>
-        <li>Trained and supervised bar teams on extraction consistency, speed of service, and luxury hospitality etiquette.</li>
-      </ul>
-    </div>
+<section id="contact" class="rv">
+  <h2 class="title">Get In Touch</h2>
+  <p class="lede">Available for luxury 5★ hospitality opportunities, private events and beverage consulting.</p>
+  <div class="btns">
+    <a href="https://wa.me/40727939386" target="_blank" rel="noopener" class="bg">WhatsApp: +40 727 939 386</a>
+    <a href="mailto:aliarafat980@gmail.com" class="bl">Gmail: aliarafat980@gmail.com</a>
   </div>
+</section>
+</main>
+<footer><p>&copy; 2026 Ali Arafat. Executive Barista &amp; Luxury 5★ Bartender.</p></footer>
 
-  <section id="contact" style="max-width: 1080px; margin: 0 auto 70px; padding: 50px 24px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; text-align: center;">
-    <h2 class="section-title" style="margin-bottom: 18px;">Get In Touch</h2>
-    <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 32px; font-size: 1rem;">
-      Available for luxury 5★ hospitality opportunities, private events, and beverage consulting.
-    </p>
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="frame"><button class="circ x" id="lbClose" aria-label="Close">&times;</button><button class="circ prev" id="lbPrev" aria-label="Previous">&#8249;</button><button class="circ next" id="lbNext" aria-label="Next">&#8250;</button>
+    <img id="lbImg" src="" alt=""><div class="meta"><span class="tag" id="lbTag"></span><div class="cap" id="lbCap"></div><div class="count" id="lbCount"></div></div></div>
+</div>
+<div class="overlay" id="vmodal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="frame"><button class="circ x" id="vClose" aria-label="Close">&times;</button>
+    <video id="vid" playsinline preload="metadata"></video>
+    <div class="vbar"><button id="vPlay">Pause</button><button id="vMute">Mute</button></div>
+    <div class="meta"><span class="tag" id="vTag"></span><div class="cap" id="vCap"></div></div></div>
+</div>
 
-    <div class="header-buttons">
-      <a href="#" onclick="window.open('https://wa.me'/ + '40727939386', '_blank'); return false;" class="btn-gold">
-        WhatsApp: +40 727 939 386
-      </a>
-      <a href="mailto:aliarafat980@gmail.com" class="btn-outline">
-        Gmail: aliarafat980@gmail.com
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2026 Ali Arafat. Executive Barista &amp; Luxury 5★ Bartender.</p>
-  </footer>
-
+<script>
+(function(){
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var rv=$$('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
+var burger=$('#burger'),drawer=$('#drawer'),scrim=$('#scrim');
+function drawerSet(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o)}
+burger.addEventListener('click',function(){drawerSet(!drawer.classList.contains('open'))});scrim.addEventListener('click',function(){drawerSet(false)});
+$$('a',drawer).forEach(function(a){a.addEventListener('click',function(){drawerSet(false)})});
+var items=$$('.item'),tabs=$$('.filters button');
+tabs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');
+tabs.forEach(function(t){var on=t===b;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+items.forEach(function(it){var show=f==='all'||it.getAttribute('data-cat')===f;it.hidden=!show;if(show){it.style.animation='none';void it.offsetWidth;it.style.animation=''}})})});
+var lb=$('#lightbox'),lbImg=$('#lbImg'),list=[],idx=0;
+function photos(){return items.filter(function(i){return !i.hidden&&i.getAttribute('data-type')==='image'})}
+function showPhoto(){var it=list[idx];lbImg.src=it.getAttribute('data-src');lbImg.alt=$('img',it).alt;$('#lbTag').innerHTML=it.getAttribute('data-tag');$('#lbCap').innerHTML=it.getAttribute('data-caption');$('#lbCount').textContent=(idx+1)+' / '+list.length;$('#lbPrev').style.display=$('#lbNext').style.display=list.length>1?'grid':'none'}
+function openPhoto(it){list=photos();idx=list.indexOf(it);showPhoto();lb.classList.add('open');document.body.classList.add('lock');$('#lbClose').focus()}
+function step(d){idx=(idx+d+list.length)%list.length;showPhoto()}
+function closePhoto(){lb.classList.remove('open');lbImg.src='';document.body.classList.remove('lock')}
+$('#lbClose').addEventListener('click',closePhoto);$('#lbPrev').addEventListener('click',function(){step(-1)});$('#lbNext').addEventListener('click',function(){step(1)});
+lb.addEventListener('click',function(e){if(e.target===lb)closePhoto()});
+var vm=$('#vmodal'),vid=$('#vid'),vPlay=$('#vPlay'),vMute=$('#vMute');
+function openVideo(it){vid.src=it.getAttribute('data-src');vid.muted=false;vMute.textContent='Mute';$('#vTag').innerHTML=it.getAttribute('data-tag');$('#vCap').innerHTML=it.getAttribute('data-caption');vm.classList.add('open');document.body.classList.add('lock');var p=vid.play();if(p&&p.catch)p.catch(function(){vPlay.textContent='Play'});vPlay.textContent='Pause';$('#vClose').focus()}
+function closeVideo(){vid.pause();vid.removeAttribute('src');vid.load();vm.classList.remove('open');document.body.classList.remove('lock')}
+function togglePlay(){if(vid.paused){vid.play();vPlay.textContent='Pause'}else{vid.pause();vPlay.textContent='Play'}}
+vPlay.addEventListener('click',togglePlay);vid.addEventListener('click',togglePlay);vid.addEventListener('ended',function(){vPlay.textContent='Play'});
+vMute.addEventListener('click',function(){vid.muted=!vid.muted;vMute.textContent=vid.muted?'Unmute':'Mute'});
+$('#vClose').addEventListener('click',closeVideo);vm.addEventListener('click',function(e){if(e.target===vm)closeVideo()});
+items.forEach(function(it){function go(){it.getAttribute('data-type')==='video'?openVideo(it):openPhoto(it)}it.addEventListener('click',go);it.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){if(lb.classList.contains('open'))closePhoto();else if(vm.classList.contains('open'))closeVideo();else if(drawer.classList.contains('open'))drawerSet(false)}
+if(lb.classList.contains('open')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+if(vm.classList.contains('open')&&e.key===' '&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();togglePlay()}});
+})();
+</script>
 </body>
 </html>
-
